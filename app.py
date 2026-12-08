@@ -1,9 +1,9 @@
 from flask import Flask, request, jsonify
 import requests
-from flask_cors import CORS  # Добавляем библиотеку для безопасности
+from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app)  # Разрешаем сайту общаться с сервером
+CORS(app)
 
 # ТВОЙ ТОКЕН И ID
 MAX_TOKEN = "f9LHodD0cOIfSTqmcR1qQoLKciPqngxQBr1sMix8xOk4epuITVw_p7Ny9ts75Efcub-5Q1nG3lB-6jPDTDhA"
@@ -19,9 +19,16 @@ def receive_form():
     message = f"🔥 Новая заявка!\n\n👤 Имя: {name}\n📞 Телефон: {phone}\n📚 Направление: {direction}"
 
     try:
-        url = "https://api.max.ru/bot/v1/messages" 
+        # ВАЖНО: Используем правильный домен из документации MAX
+        url = "https://platform-api2.max.ru/messages" 
+        
         headers = {"Authorization": f"Bearer {MAX_TOKEN}"}
-        payload = {"chat_id": MY_USER_ID, "text": message}
+        
+        # Для этого API параметры могут называться иначе (user_id вместо chat_id)
+        payload = {
+            "user_id": MY_USER_ID, 
+            "text": message
+        }
         
         response = requests.post(url, headers=headers, json=payload)
         
