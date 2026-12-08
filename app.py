@@ -21,17 +21,18 @@ def receive_form():
     message = f"🔥 Новая заявка!\n\n👤 Имя: {name}\n📞 Телефон: {phone}\n📚 Направление: {direction}"
 
     try:
-        url = "https://platform-api2.max.ru/messages" 
+        # ВАЖНО: user_id теперь передается прямо в URL (как параметр запроса), а не в теле
+        url = f"https://platform-api2.max.ru/messages?user_id={MY_USER_ID}" 
         
+        # Токен передается в заголовке Authorization (без слова Bearer)
         headers = {"Authorization": MAX_TOKEN}
         
-        params = {"user_id": MY_USER_ID}
+        # В теле передаем только текст сообщения
         payload = {"text": message}
         
-        # Отправляем запрос, отключаем проверку сертификата
-        response = requests.post(url, headers=headers, params=params, json=payload, verify=False)
+        # Отправляем запрос
+        response = requests.post(url, headers=headers, json=payload, verify=False)
         
-        # Выводим в логи, что ответил MAX (чтобы видеть ошибку, если она есть)
         print(f"Ответ от MAX: {response.status_code} - {response.text}")
         
         if response.status_code == 200:
