@@ -8,10 +8,10 @@ name = "app"
 source = "app.py"
 abi = "wasi"
 
-[[command]]
-name = "run"
+[command]
+name = "app"
 module = "app"
-runner = "wasi"
+runner = "https://registry.wasmer.io/graphql/package/wasmer/python"
 
 [command.runner]
-runtime = "python"
+python = "3.11"
