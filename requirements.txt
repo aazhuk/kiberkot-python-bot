@@ -1,0 +1,5 @@
+flask
+requests
+maxpyin
+gunicorn
+flask-cors

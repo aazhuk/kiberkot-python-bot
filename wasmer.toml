@@ -1,0 +1,17 @@
+[package]
+name = "kiberkot-bot"
+version = "0.1.0"
+description = "Python backend for Kiberkot"
+
+[[module]]
+name = "app"
+source = "app.py"
+abi = "wasi"
+
+[[command]]
+name = "run"
+module = "app"
+runner = "wasi"
+
+[command.runner]
+runtime = "python"
